@@ -1,0 +1,109 @@
+:root{
+  --bg:#fff0f3;
+  --pink:#ffb6c1;
+  --blush:#ffdfe6;
+  --rose:#b76e79; /* warmer rose-gold */
+  --gold:#e6b89c;
+  --muted:#7a5b63;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,var(--bg),#fff);color:#3b2b2f}
+main{min-height:100vh}
+.panel{padding:60px 20px}
+.center{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.landing-inner{max-width:720px}
+.typing{font-family:'Great Vibes',serif;font-size:clamp(26px,6vw,48px);color:var(--rose);min-height:64px;letter-spacing:0.6px}
+.section-title{font-family:'Great Vibes',serif;font-size:1.8rem;color:var(--rose);margin-bottom:18px}
+.btn{padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-weight:600;transition:all .28s}
+.btn.glow{background:linear-gradient(90deg,var(--pink),var(--rose));color:white;box-shadow:0 8px 30px rgba(216,107,138,.18);transform:translateY(0)}
+.btn.pink{background:var(--pink);color:#6b2230}
+.btn.muted{background:transparent;border:2px solid rgba(122,91,99,.14);color:var(--muted)}
+.section-title{font-size:1.6rem;color:var(--rose);margin-bottom:18px}
+/* floating hearts background */
+#hearts-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.heart{position:absolute;width:22px;height:22px;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.1)),var(--pink);transform:rotate(45deg);border-radius:4px 4px 0 0}
+.heart:before,.heart:after{content:'';position:absolute;background:var(--pink);border-radius:50%;width:22px;height:22px}
+.heart:before{top:-11px;left:0}
+.heart:after{left:11px;top:0}
+/* timeline */
+.timeline{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.timeline .item{display:flex;gap:18px;align-items:flex-start;padding:18px 8px;opacity:0;transform:translateY(18px);transition:all .6s}
+.timeline .item.visible{opacity:1;transform:none}
+.timeline .item.left{flex-direction:row}
+.timeline .item.right{flex-direction:row-reverse}
+.timeline .dot{width:42px;height:42px;background:linear-gradient(180deg,var(--pink),var(--rose));border-radius:50%;margin-top:6px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.timeline .dot .mini{width:34px;height:34px}
+.timeline .content{background:rgba(255,255,255,0.9);padding:14px;border-radius:12px;box-shadow:0 8px 20px rgba(216,107,138,.06)}
+.timeline .content h3{margin:0;color:var(--rose);font-weight:700}
+/* cards */
+.cards{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.card{width:220px;height:140px;perspective:1000px;cursor:pointer}
+/* card 3D flip improvements */
+.card > div{position:relative;width:100%;height:100%;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .6s,box-shadow .3s;transform-style:preserve-3d}
+.card .front{background:linear-gradient(180deg,var(--blush),white);box-shadow:0 6px 18px rgba(216,107,138,.06);color:var(--rose);font-weight:700;transform:rotateY(0)}
+.card .back{background:linear-gradient(180deg,#fff,rgba(255,240,246,.9));transform:rotateY(-180deg);color:var(--muted);padding:14px;position:absolute;top:0;left:0}
+.card.flipped .front{transform:rotateY(180deg)}
+.card.flipped .back{transform:rotateY(0)}
+
+/* small heart burst when opening a card */
+.burst{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-size:20px;animation:burstAni .65s ease forwards;pointer-events:none}
+@keyframes burstAni{0%{opacity:0;transform:translate(-50%,0) scale(.6)}30%{opacity:1;transform:translate(-50%,-12px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-36px) scale(.8)}}
+
+/* heart confetti */
+.heartConf{will-change:transform,opacity;opacity:0.95;filter:drop-shadow(0 6px 12px rgba(216,107,138,.18))}
+
+/* character tears and sad state */
+.character{position:relative}
+.tears{position:absolute;left:50%;top:66px;width:8px;height:18px;background:linear-gradient(#cfe9ff,#89c2ff);opacity:0;border-radius:6px;transform:translateX(-50%)}
+.character.sad .tears{opacity:1;animation:tearFall 900ms linear infinite}
+@keyframes tearFall{0%{transform:translate(-50%,0);opacity:1}70%{opacity:1}100%{transform:translate(-50%,22px);opacity:0}}
+
+/* glowing focus for accessibility */
+.btn:focus{outline:none;box-shadow:0 0 0 8px rgba(255,159,179,0.12)}
+
+/* enhanced button glow animation */
+.btn.glow{position:relative;overflow:hidden}
+.btn.glow:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,0));opacity:.8;mix-blend-mode:overlay;pointer-events:none}
+/* question area */
+.question-area{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.character-wrap{width:180px}
+.character img{width:100%;display:block}
+.tears{position:absolute;top:20%;left:18%;width:8px;height:20px;background:linear-gradient(#cfe9ff,#89c2ff);opacity:0;border-radius:4px}
+.character.sad .tears{animation:cry .9s linear infinite;opacity:1}
+@keyframes cry{0%{transform:translateY(0)}100%{transform:translateY(18px);opacity:0}}
+.prompt{max-width:360px}
+.choices{display:flex;gap:12px;justify-content:center;margin-top:10px}
+/* final */
+.hidden{display:none}
+.sparkle{width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,#fff, rgba(255,255,255,.6));box-shadow:0 0 8px rgba(255,230,230,.6);opacity:.9}
+#confetti{position:absolute;inset:0;pointer-events:none}
+.sparkles-wrap{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.hug{display:flex;gap:10px;align-items:center;justify-content:center}
+.hug img{width:140px;transform-origin:center;animation:hugIn .9s ease both}
+@keyframes hugIn{0%{transform:scale(.8) translateY(-10px)}100%{transform:none}}
+
+/* gentle pop for final characters */
+.pop{animation:popIn .9s cubic-bezier(.2,.9,.2,1) both}
+@keyframes popIn{0%{transform:scale(.7) translateY(-8px);opacity:0}60%{transform:scale(1.06) translateY(0);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+/* photos */
+.gallery{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.polaroid .photo{width:220px;background:transparent;padding:0;border-radius:8px;transition:transform .35s;transform-origin:center}
+.polaroid .frame{background:white;padding:10px;border-radius:8px;box-shadow:0 10px 30px rgba(183,110,121,.08);border:10px solid #fff}
+.polaroid .frame img{display:block;width:100%;height:auto;border-radius:6px}
+.polaroid .photo{transform:rotate(-2deg)}
+.polaroid .photo:nth-child(2){transform:rotate(3deg)}
+.polaroid .photo:hover{transform:translateY(-10px) rotate(0) scale(1.02)}
+.cap{margin-top:10px;color:var(--muted);font-size:.95rem;text-align:center}
+/* responsive */
+@media(max-width:720px){.cards{gap:12px}.card{width:160px;height:120px}.hug img{width:120px}.landing-inner{padding:10px}
+  .timeline .item{flex-direction:column;align-items:center;text-align:center}
+  .timeline .dot{margin:8px 0}
+  .polaroid .photo{width:160px}}
+
+/* music toggle */
+.music-toggle{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,var(--pink),var(--rose));color:white;border:none;padding:12px;border-radius:999px;box-shadow:0 8px 24px rgba(183,110,121,.15);cursor:pointer;font-weight:700}
+
+/* hug animation when hugging class added */
+.hug.hugging img{animation:none}
+.hug.hugging #boyFinal{transform:translateX(-8px) scale(1.02)}
+.hug.hugging #girlFinal{transform:translateX(8px) scale(1.02)}

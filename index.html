@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Love — Happy Valentine's</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="hearts-bg" aria-hidden="true"></div>
+  <div id="sparkles" aria-hidden="true"></div>
+
+  <main>
+    <!-- Landing -->
+    <section id="landing" class="panel center">
+      <div class="landing-inner">
+        <h1 class="typing" data-text="Hey love… I made something special just for you 💖"></h1>
+        <button id="startBtn" class="btn glow">Start Our Story</button>
+      </div>
+    </section>
+
+    <!-- Love Story -->
+    <section id="story" class="panel">
+      <h2 class="section-title">Our Story</h2>
+      <div class="timeline">
+        <div class="item left">
+          <div class="content">
+            <h3>The day I met you (At Koilpillai School)</h3>
+            <p>That moment felt like sunshine — I still remember every detail.</p>
+          </div>
+          <div class="dot"><img src="assets/boy.svg" class="mini" alt="boy"/></div>
+        </div>
+        <div class="item right">
+          <div class="dot"><img src="assets/girl.svg" class="mini" alt="girl"/></div>
+          <div class="content">
+            <h3>The day you changed my life (11/09/2022 at 4.05 am)</h3>
+            <p>You made everything brighter — and I began to dream again.</p>
+          </div>
+        </div>
+        <div class="item left">
+          <div class="content">
+            <h3>Decided you are my entire life ❤️</h3>
+            <p>I will never leave you and I will keep you happy always. I love you so much my lovable wife.❤️</p>
+          </div>
+          <div class="dot">❤</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why I Love You -->
+    <section id="why" class="panel">
+      <h2 class="section-title">Why I Love You</h2>
+      <div class="cards">
+        <div class="card" data-reason="Your laugh lights up my day">
+          <div class="front">Your Kindness</div>
+          <div class="back">Your character is awesome you are very kind and your love is unmeasurable ❤️</div>
+        </div>
+        <div class="card" data-reason="You see the best in me">
+          <div class="front">Your smile</div>
+          <div class="back">Your smile just melts me like a candle✨</div>
+        </div>
+        <div class="card" data-reason="Your kindness is endless">
+          <div class="front">Your Love</div>
+          <div class="back">Your love just changed my life and your love is the only reason which boosts me to go on🌷</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valentine Question -->
+    <section id="question" class="panel center">
+      <h2 class="section-title">A question just for you</h2>
+      <div class="question-area">
+        <div class="character-wrap">
+          <div id="boy" class="character">
+            <!-- Inline SVG loaded by <img> for easy styling -->
+            <img src="assets/teen_7013630.png" alt="boy character" />
+            <div class="tears" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="prompt">
+          <p id="promptText">Will you be my Valentine?</p>
+          <div class="choices">
+            <button id="yesBtn" class="btn pink">💗 Yes</button>
+            <button id="noBtn" class="btn muted">💔 No</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Scene -->
+    <section id="final" class="panel center hidden">
+      <div class="final-inner">
+        <div id="confetti"></div>
+        <h2 id="finalText">I love you so much ❤️ Thank you for being my life partner.</h2>
+        <div class="hug">
+          <img id="boyFinal" src="assets/teen_7013630.png" alt="boy" />
+          <img id="girlFinal" src="assets/girl_6889383.png" alt="girl" />
+        </div>
+        <button id="showPhotos" class="btn glow">See Our Photos</button>
+      </div>
+    </section>
+
+    <!-- Photo Reveal -->
+    <section id="photos" class="panel hidden">
+      <h2 class="section-title">Every moment with you is my favorite memory 💕</h2>
+      <div class="gallery polaroid">
+        <!-- Place your images in assets/photos/ with these filenames -->
+        <div class="photo"><div class="frame"><img src="assets/photos/img1.jpg" alt="you and me" /></div><div class="cap">You and me</div></div>
+        <div class="photo"><div class="frame"><img src="assets/photos/hand.jpg" alt="sweet moments" /></div><div class="cap">Sweet moments</div></div>
+        <div class="photo"><div class="frame"><img src="assets/photos/img2.jpg" alt="forever" /></div><div class="cap">Forever</div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicToggle" aria-label="Play music" class="music-toggle">▶</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
